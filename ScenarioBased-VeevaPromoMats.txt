@@ -69,3 +69,24 @@ Controlled By yeh field kis padh dependent hai Control yeh kis field ko control 
 4)
 Type-Material Field-CartoonNetwork ok select No Field DisneyNet is visible Document Field->
 DisneyNet and tick any picklist value for auto populate like PowerRanger in our case
+
+-------------------------------------------------------------------------------------------------------------------------------
+
+28-a vault loader job fails for some records what would you do?
+Review the job summary and row-level errors.
+Identify invalid document IDs, field API names, picklist values, or permissions.
+Correct the source CSV.
+Test a small batch.
+Rerun the failed records and verify the updated metadata.
+
+29-explain end to end requirement delivery process?
+already answered jira uat explanation
+
+30-a worklow work in sandbox but fail in production,a production change cause a 
+issue how would you handle it,how do you test a workflow before deploying it?
+Compare the environments for differences in workflow configuration, lifecycles, 
+permissions, field values, deployed components, and dependencies. Verify the deployment results
+and reproduce the issue safely before correcting it.Prepare positive and negative test cases covering 
+all branches, verdicts, user roles, and metadata conditions. Verify task assignment, notifications, 
+state transitions, and error handling. Perform regression testing and obtain UAT confirmation.
+
