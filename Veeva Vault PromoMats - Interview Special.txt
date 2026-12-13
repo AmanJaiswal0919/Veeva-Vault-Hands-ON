@@ -286,7 +286,29 @@ able to start the workflow and which are not  through hide, execute action for w
 
 29-Job in Promomats
 
+31-Document Field explanation.
 
+Document Field-It is a metadata field used to share information about a document.
+Admin->Configuration->Document Fields
+-go to the required document type ex-Material
+there is two types of define a field using a shared field(already existing field in system) or create a new field
+-if you are creating a new field you need to choose field type(number, picklist), field label, display section, maximum length.
+go to document field choose field and Tick any picklist value which you want to see by default in that field If the field type picklist like INN field by default value NO INN for Material Type
 
+Document Type-It defines what kind of document you are creating or uploading this we can create a document type and subtype through add child option here we define document number format, lifecycle which is available under this Type and subtype, and for which country user group this type and subtype available.
 
+Subtypes and Group
+Go to User Groups->Groups->Create HelloUsers and Configuration->Document Types->In Material types add child Wizag now assign Hellousers group to one of user take delegate now that user will see Wizag subtype at the time of placeholder creation in Material Type. Field Dependencies-It controls the available values of one field based on value selected in another field
 
+Admin->Configuration->Field Dependencies
+there are three type you can control a field 1) Controlled by document type 2) Controlled by document field 3) Controlled by document lifecycle mostly we use Controlled by document field means we can control a field value based on another field value
+ex-we create two field Cartoon Network and Ben10
+
+select Controlled by document field
+then select document type (Material) and Controlling field(cartoon network)
+we can control two ways through field and picklist
+
+Configure through field when cartoon network value is yes then only ben 10 field is visible (there is more option like hidden, required,read only) Configure through picklist when cartoon network value is yes then only ben 10 field value Upgrade alien is available
+
+Field Layout-It control how document field are displayed or organized at the time of document creation.
+In this we arrange a field order in a section(like General, Piece detail) which order we want to see a field at the time of document creation
