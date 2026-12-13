@@ -280,6 +280,12 @@ Represents a significant revision. Represents a smaller revision.
 Example: 1.0 → 2.0 Example: 1.0 → 1.1
 May require a new approval cycle, depending on configuration. May also require review, depending on configuration.
 
+28-Atomic Security
+Suppose a user has multiple role permission to start the workflow with the help of Atomic Security we decide which role will 
+able to start the workflow and which are not  through hide, execute action for workflow button.
+
+29-Job in Promomats
+
 
 
 
