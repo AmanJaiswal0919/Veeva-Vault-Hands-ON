@@ -142,3 +142,8 @@ use unfiltered affiliates.
 26-INC0963112
 27-INC0961210
 28-RITM0557515
+
+note draft mein document expire nhi hote
+during product addition we dont look country we look on document type which the country are using and simply add product in those document type only
+multichannel slide ke 4. mein add krna padta hai sbke liye ho gya
+multichannel presentation ke 5 mein add krna padta hai sbke liye ho gya
