@@ -126,7 +126,8 @@ Route all-approved documents forward and changes-required documents back for rew
 Problem5-A document is in Approved for Use at version 1.0 the user want to make some change what will you do
 and reclassification from material to multichannel slide will cause its version  always?
 
-
+Problem 5-User not able to see task but getting notification
+sol-security setting give them first two permission view document, view content
 
 -The user who start the workflow is called workflow owner-see in timeline view
 -The user who upload a document is called document owner-see in sharing setting
