@@ -2,14 +2,6 @@ Good Morning.
 
 First of all thankyou so much for allowing me to introduce myself.
 
-My name is Aman Jaiswal I have 2yrs experience at TCS where my primary responsibility 
-is to provide L2 LEVEL support for Veeva PromoMats Application. 
-coming to my education I did btech in ECE from GGSIPU In my current role I interact 
-with business user troubleshoot application related issues handling incident and 
-service request and provide support for veeva monthly release activities Rightnow I am seeking 
-an opportunity where I further inhance my technical expertise and grow my tech career 
-in application support and development.
-or
 My name is Aman Jaiswal and I have a 2 yrs experience as a veeva Vault Developer 
 at Tata consultancy services where my primary responsibility to analyze buisness requirements 
 documented in jira and translate them into appropriate Vault Solution.
@@ -24,21 +16,23 @@ Thankyou
 
 It is a cloud based content management system used by life science companies to manage 
 regulated content, automate review and approval workflow, maintain audit trail 
-version control and ensure compliance with regulatory requirement and provide secure 
+and ensure compliance with regulatory requirement to provide secure 
 access to content throughout its lifecycle.
+Regulatory means rules established by health authorities
+Compliance means follow these rules
 
 2- What is PromoMats?
 
 PromoMats stand for Promotional Material It is used to manage promotional and marketing content
-through review and approval workflow to ensure regulatory compliance.
+through review and approval workflow.
 
 Modules in PromoMats
 
+1) Document Management 2)Workflow Management 3)Lifecycle Management 4)Security Management
 1) MLR Review-manage the medical, legal and regulatory review and approve the workflow process.
-2) Claims Management-stores and manages promotional claims, link claims to reference and
-tracks claim usage across content. 
-3)Digital Asset Management (DAM)-central repository for storing, searching, versioning and
-reusing approved digital assets such as PDFs, images, videos and presentations.
+2) User and Access Management-
+3) Reports & Dashboard-
+4) Approved Email-
 
 Veeva Vault has different modules because different business area has different requirements
 etmf-electronic trial master file for storing clinical trial documents
@@ -46,12 +40,21 @@ medcomm-for medical and scientific document
 rim-regulatory information management for manages regulatory registration and submission 
 qms-qualitydocs for manages sops and quality related document.
 
+What is document types?
+
+Material-complete content used for marketing purposes-product brouchure pdf
+Multichannel Presentation-combines multiple slide into one presentation-product information presentation
+Multichannel slide-Individual resuable content that can be included in different presentation-product introduction slide
+Email Template-contain overall email structure-new product information email
+Email Fragment-contain a resuable content of email that can be inserted into an email template-Header Section
+Template Fragment-contain a resuable specific part of email not whole section that can be inserted into an email template-Header, Footer, logo
+
 3-What is Permission sets?
-A permission set is a collection of permission that provide a object level permission to user.
+It is a collection of permission that controls access at the object level.
 ex-user can view, edit, delete a particular document.
 
 4-What is security profile?
-A security profile provide a system level access to user define what action a user can do in vault.
+It provides a system level access to user that define what action a user can do in vault.
 Standard profile-provided by veeva like business admin
 custom profile-create by admin like business admin+crm publishing
 
@@ -62,7 +65,7 @@ SSO Basic- required email and password to login
 SSO Azure- required only email to login
 
 6-What is lifecycle?
-A lifecycle defines that what are the different-2 states a document or object goes through during its whole life.
+It defines the different stages of a document or object goes through during its entire life creation to retirement.
 ex Material and Review Lifecycle-document lifecycle
 
 7-What is workflow?
@@ -85,6 +88,8 @@ ex-if approved->move to next lifecycle state, if rejected->draft
 ex-change lifecycle state
 Notification-Inform participant about assigned task
 ex-document ready for review
+Join-It is used before or after decision to combine the parallel tasking or to split the parallel tasking
+ex-
 End-The last step executed when we end the workflow
 
 7-What is application role and lifecycle role?
@@ -172,8 +177,7 @@ document approved this month
 document expiring soon
 active workflow
 
-19-What is bulk action
-ex-you have 1000 documents in Draft want to move to the next lifecycle state(in review)
+
 
 20-What is Vault loader? difference between loader vs bulk action?
 you have to update/load a user account metadata field through a csv file
@@ -186,6 +190,8 @@ prepare CSV(CSV Preparation)->load data using vault loader(Data Load)->compare d
 source vs target data(Reconciliation)->Perform post load verification(Verification)
 Bulk action- It is a functionality provided by vault that can allow authorized user to update multiple
 records efficiently.
+ex-you have 1000 documents in Draft want to move to the next lifecycle state(in review)
+
 
 21-Explain End to End a Business Requirement?
 India wali Recuirement Devanshi wal
