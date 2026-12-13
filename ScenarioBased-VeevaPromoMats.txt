@@ -141,3 +141,19 @@ Default mein jakar three option
 Hide, View karne se nhi dikhega workflow start button
 Only Execute karne padh dikhega jo ki by default already hoga
 waah padh after creating a user action
+
+Loader
+Record Migration Mode-if you want to bypass certain normal restriction at the time creation or updation for a object(Product,Country)
+example-suppose you are creating a product name cardioplus
+restriction-INN field mandatory to fill
+example-suppose you want to update therapeutic area field
+restriction-duplicate field value is not allowed
+
+Document Migration Mode-if you want to bypass certain normal restriction at the time creation or updation for a document(document)
+example-suppose you are creating a document name testdoc
+restriction-state/province field is mandatory to fill
+example-suppose you want to update document type of a document
+restriction-document type value is not editable in current lifecycle state
+
+Subtypes and Group
+Go to User&Groups->Groups->Create HelloUsers and Configuration->Document Types->In Material types add child Wizag now assign Hellousers group to one of user take delegate now that user will see Wizag subtype at the time of placeholder creation in Material Type.
