@@ -157,3 +157,29 @@ restriction-document type value is not editable in current lifecycle state
 
 Subtypes and Group
 Go to User&Groups->Groups->Create HelloUsers and Configuration->Document Types->In Material types add child Wizag now assign Hellousers group to one of user take delegate now that user will see Wizag subtype at the time of placeholder creation in Material Type.
+
+-Document approved hoga major version update hoga 1 se 2 hoga
+-Approved for use new version upload krne padh minor version update hoga 1.1 draft mein jayega
+0.1 placeholder creation
+0.2 upload a word file
+0.2 Malaysia-draft new(Workflow name)
+Aman Jaiswal behalf of Testuser1 (Workflow owner name)
+Completed on(Workflow completed date) If its not completed means draft in review in approval state you can see started on (workflow start date) instead of completed on
+1.1 again upload a new word file in approved for use state And state change approved for use to draft.
+1 year hungary expiration date-Approved for use (entry action)
+-Agr kisi user ka user role setup aur sharing rule same nhi hai uss role ke liye tho wo nhi dikhega start dialog box mein initiator ko Medical Reviewer Name- two sharing rule country+document type, country+promotion type 
+example-COVERSYL-India-Material-Head Compliance AI (Rahul Test4) 
+Rahul Test4
+-Agr dono user ek hi group mein dikh rahe hai tho wo ek hi sharing rule follow kar rahe hai uss role mein example-India-Material-Medical Reviewer AI (Yash Test2, Harsh Test3) 
+Yash Test2 
+Harsh Test3
+-dho user ko alag krne ke liye different sharing rule dono user ke user role setup mein de bale ek hi role ke user ho
+India-Promotional-Medical Reviewer AI(Yash Test2)
+India-Material-Medical Reviewer AI (Harsh Test3)
+Yash Test2
+Harsh Test3
+-aur haa jab user role setup sharing rule ke acc dete ho tho wo users group mein bhi dikhenge aur group ke bahar bhi bale hi dono ek sharing rule ko follow kar rahe ho
+India-Promotional-Medical Reviewer AI (Yash Test2)
+India-Material-Medical Reviewer AI (Harsh Test3)
+Yash Test2
+Harsh Test3
