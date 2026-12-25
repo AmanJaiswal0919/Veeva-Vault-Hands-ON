@@ -291,6 +291,16 @@ May require a new approval cycle, depending on configuration. May also require r
 28-Atomic Security
 Suppose a user has multiple role permission to start the workflow with the help of Atomic Security we decide which role will 
 able to start the workflow and which are not  through hide, execute action for workflow button.
+What I do is-
+By default - start workflow button is hide , Only for initiator li - execute
+If user is has initiator li then only see button
+Now my button is visible my initiator li role only for india market
+Remember - no other role can see because it's hide By default
+One more thing assign correct dac to user like if initiator li has country,doctypegroup
+Assign both to user when giving its application role
+Other wise user didn't get initiator li on that document hence workflow button is not visible
+That's why you got ritm after initiator role problem solve because workflow button is hide by default
+only available for initiator for that country in draft state
 
 29-Job in Promomats
 
