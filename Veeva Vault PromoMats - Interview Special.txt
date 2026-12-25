@@ -361,4 +361,16 @@ correct role is not assigned to user
 before user see their task the previous user must complete their task acc to workflow
 the required role is assigned to other user so it reach to wrong user
 
+Problem4-Three reviewer must approved a document in parallel. How would you configure the workflow.
+Configure a Parallel Split.
+Create Medical, Legal, and Regulatory review tasks.
+Assign each task to the appropriate user or lifecycle role.
+Add a Join to wait for the required branches.
+Add a Decision to evaluate the verdicts.
+Route all-approved documents forward and changes-required documents back for rework.
+Problem5-A document is in Approved for Use at version 1.0 the user want to make some change what will you do
+and reclassification from material to multichannel slide will cause its version  always?
+
+Problem 5-User not able to see task but getting notification
+sol-security setting give them first two permission view document, view content
 
