@@ -303,6 +303,13 @@ That's why you got ritm after initiator role problem solve because workflow butt
 only available for initiator for that country in draft state
 
 29-Job in Promomats
+Admin->Operations->Title(anything-India Market),Schedule-Daily,choose specific timezone
+Time-8:00PM IST(India Standard time),Action-State Change, Lifecycle-Material Review and Approval,
+Document Version-Absolute Latest, Current State-Draft, Destination State-Approved for Use,
+Additional Conditions
+Document Number equals MCOVER-IN-234567890
+Trigger Date Based On-Primary Documents Date
+Trigger Date-Expiration Date is on or before job run date
 
 31-Document Field explanation.
 
