@@ -41,17 +41,17 @@ rim-regulatory information management for manages regulatory registration and su
 qms-qualitydocs for manages sops and quality related document.
 
 3-What is document types?
-
-Material-complete content used for marketing purposes-product brouchure pdf
-Multichannel Presentation-combines multiple slide into one presentation-product information presentation
-Multichannel slide-Individual resuable content that can be included in different presentation-product introduction slide
-Email Template-contain overall email structure-new product information email
-Email Fragment-contain a resuable content of email that can be inserted into an email template-Header Section
-Template Fragment-contain a resuable specific part of email not whole section that can be inserted into an email template-Header, Footer, logo
+a)Material-complete content used for marketing purposes-product brouchure pdf
+b)Multichannel Presentation-combines multiple slide into one presentation-product information presentation
+c)Multichannel slide-Individual resuable content that can be included in different presentation-product introduction slide
+d)Email Template-contain overall email structure-new product information email
+e)Email Fragment-contain a resuable content of email that can be inserted into an email template-Header Section
+f)Template Fragment-contain a resuable specific part of email not whole section that can be inserted 
+into an email template-Header, Footer, logo
 
 4-What is Permission sets?
 It is a collection of permission that controls access at the object level.
-ex-user can view, edit, delete a particular document.
+ex-
 We can assign permission set to Security Profile and Application Role.
 In our application we generally assign to Security Profile not Application Role 
 b/c Application Role get permission through Lifecycle Role(Security Setting).
@@ -77,34 +77,34 @@ for a document ensuring business process are completed efficient and compliant.
 Note- Workflow is TASK based and Lifecycle is State based.
 
 Main component of workflow
-Start-The first step executed when we create the workflow
-Control-Collect the information when the workflow starts.
-Workflow Steps-The sequence of tasks, decisions, actions and notification that make up the workflow
-Start Step Rules-Condition that determines when a workflow is available
-Participants-User or Group involved in Workflow
+a)Start-The first step executed when we create the workflow
+b)Control-Collect the information when the workflow starts.
+c)Workflow Steps-The sequence of tasks, decisions, actions and notification that make up the workflow
+d)Start Step Rules-Condition that determines when a workflow is available
+e)Participants-User or Group involved in Workflow
 ex-Initiator
-Task-Activities assigned to participants that require actions
+f)Task-Activities assigned to participants that require actions
 ex-approve, reject
-Decision-control the workflow path based on participant response
-Action-Automated system activities
+g)Decision-control the workflow path based on participant response
+h)Action-Automated system activities
 ex-if approved->move to next lifecycle state, if rejected->draft
 ex-change lifecycle state
-Notification-Inform participant about assigned task
+i)Notification-Inform participant about assigned task
 ex-document ready for review
-Join-It is used before or after decision to combine the parallel tasking or to split the parallel tasking
+j)Join-It is used before or after decision to combine the parallel tasking or to split the parallel tasking
 ex- before decision for MA,RR
 now we will need decision for MA,RR Task but here is two task giving decision on same time(parallel tasking)
 we use JOIN here before their decision(after MATask,RRTask) Type-Join, Next Step-Decision:MA,RR
 ex- after decision MA,RR 
 suppose document only come to CD,HC after both MA,RA approved document 
 now we will use join here after MA,RR decision(Decision:MA,RR) Type-Join-2, Next Step-CDTask HCTask Changes Required:Initiator
-End-The last step executed when we end the workflow
+k)End-The last step executed when we end the workflow
 
 9-What is application role and lifecycle role?
-It is a logical grouping of a user with same business responsibilities it helps assign workflow task,
+a)It is a logical grouping of a user with same business responsibilities it helps assign workflow task,
 document sharing to a group instead of individual user
 ex-Medical Affairs
-It is a document level role that define what kind of a permission a user has on the documents during 
+b)It is a document level role that define what kind of a permission a user has on the documents during 
 each of its lifecycle state
 ex-Medical Affairs-HU
 
@@ -124,14 +124,14 @@ Now the user get all the permission our lifecycle role has for that state
 ex user can view edit delete a document in draft state
 
 11-Explain User Action, Security Setting, Entry Criteria, Entry Actions?
-Security Settings-It applies on a document level what a user can do 
+a)Security Settings-It applies on a document level what a user can do 
 when a document in a particular lifecycle state.
 ex-Draft->Lifecycle role (Initiator)=create,edit,view,delete.
-User Action-A action a user can do to change its current lifecycle state to a required lifecycle state.
+b)User Action-A action a user can do to change its current lifecycle state to a required lifecycle state.
 ex-add workflow in a start workflow start button
-Entry Criteria-A condition must be true before a document enter in a particular lifecycle state.
+c)Entry Criteria-A condition must be true before a document enter in a particular lifecycle state.
 ex-Draft->all required field are completed
-Entry Action-A action vault auto performs when a document enter in a particular lifecycle state.
+d)Entry Action-A action vault auto performs when a document enter in a particular lifecycle state.
 ex-In Review when a document enter in review auto start medical review workflow and send an email to reviewer
 
 12-What is picklists?
@@ -144,8 +144,8 @@ Click Add component search for the workflow you made include any dependency if y
 like component picklist, fields if they are not already in production save the package 
 and click export to generate the deployment package
 Production Environment=Admin->Deployment->Inbound Package->Click Import Package and upload
-the exported package->review package details resolve any dependencies issue if prompted->click deploy
-verify that the deployment completed successfully
+the exported package->then click on validate check validate logs if anything block or stauts not in target->click deploy
+check deployment logs and verify that the deployment completed successfully
 outbound package->in source vault, used to export configuration
 inbound package->in target vault, used to import configuration
 
@@ -179,7 +179,8 @@ ex-document expiring in next 30 days
 the report list those documents with their names, owners and expiry dates.
 
 20-What is Dashboard?
-A Dashboard is a visual representation of important data usually using multiple reports, charts,metrics and other components.
+A Dashboard is a visual representation of important data usually using multiple reports, 
+charts,metrics and other components.
 ex-promomats dashboard
 document by lifecycle state
 document approved this month
@@ -387,3 +388,156 @@ no other role can see other than initiator because for initiator its execute in 
 --------------------------------------------------------------------------------------------------------------------------------------
 
 34-Explain any 5 jira requirment you did in your last project?
+
+1) 4677-(Japan-GMPA-New workflow for Edgewise)
+
+Description
+The medical materials intended for the WMS (World Muscle Society) congress, to be held in Japan in 
+September 2026, needs to be approved in PromoMats.
+A new workflow specific to GMPA materials is required to manage the validation 
+(see process design and analysis).The vision was provided in this Recuirment
+Acc to visio Initiator first upload the document In Draft State then Start 
+the Workflow then document goes to Medical Manager (Reviewer) if they approve the 
+document then it will go to Medical Affairs Head (Approver) in In Approval State 
+if they reject then it will got to Initiator again for correction In Review State 
+If Medical Affairs Head (Approver) if they approve then it will go to Approve for Use State 
+if they reject then it will go to Initiator again for correction In Review State.
+
+Impact Analysis
+A specification document will be created for the workflow "GMPA Japan Review (Sevasemten)"
+based on the Visio diagram provided in the requirement. (general whenever we make workflow) 
+The workflow will be configured in the Development (Dev) environment according to the approved 
+Visio design, followed by a Demo.
+The new lifecycle roles will use the same sharing rules as the existing GMPA roles.
+For example, the Initiator GMPA. (if already role exist in required lifecycle we use 
+the same configuration logic for the new role also)
+The document due date will follow the existing GMPA logic and will be calculated
+as Task Creation Date + 10 Days. (All the task in GMPA we checked and found that 
+follow this so we use same here)A new value, "GMPA Japan Review (Sevasemten)", will be
+added to the Type of Workflow picklist for the GMPA market.
+We will add new value "GMPA Japan Review (Sevasemten)" in the Field Dependency 
+of GMPA and Picklist equals "Type of Workflow".
+(we create new picklist value for type of workflow field and create a field dependency 
+for it to make workflow available only when this picklist value is selected) User actions 
+will be configured and implemented as defined in the requirements.
+(add the user action for this workflow to make workflow available for Initiator in Draft State) 
+A Data Collection file will be created for the new roles, and the document states in the
+Visio will be updated according to the table provided below. (make data collection for user 
+to aware them what security setting we gave to workflow roles if they want any change they will communicate with us
+Previous Document States
+Draft
+In Review
+In Approval
+Approved for Use
+New Document States.
+Draft
+Submitted for Review State
+Validated
+Submitted for Validation Statel
+(In GMPA We dont have Previous Document States states instead of we have New Document 
+States thatswhy we mentioned here in jira so user are able to aware about this)
+We will Create new roles with lifecycle roles and Application roles as mentioned below.
+Workflow role label
+Initiator GMPA
+Medical Manager
+Medical Affairs Head
+Lifecycle Roles
+Initiator GMPA-Japan
+Medical Manager-GMPA-Japan Medical Affairs Head-GMPA-Japan
+Application Roles
+"Initiator GMPA-Japan
+Medical Manager-GMPA-Japan
+Medical Affairs Head-GMPA-Japan
+
+we give same permission (security setting and Sharing rule) for newly created role
+Initiator GMPA-Japan to already existing role Initiator GMPA
+we give same permission (security setting and Sharing rule) for newly created role
+Medical Manager-GMPA-Japan to already existing role Medical Manager GMPA (but there 
+no permission for it so we give basic permission so they view and approve the task 
+View Document, View Content) we give same permission for newly created role
+Medical Affairs Head-GMPA-Japan there is no parent role so give basic permission 
+so they view and approve the task View Document, View Content (for sharing rule follow 
+others two role sharing rule ensure all three have same sharing rule)
+We will perform the testing for the above changes.
+
+2 3305- [EVO] [Adriatic] New Cluster "AA"
+
+Description
+Could you please take into account the modification request below following 
+the clustering of the Adriatic entities?
+Adriatic Country Merge Activity to be performed in Veeva Vault Promomats 
+Below are the countries to be merged in Adriatic
+Albania
+Montenegro
+Bosnia and Herzegovina
+Croatia
+Serbia
+Slovenia
+Create new Country Adriatic in Veeva Vault Promomats.
+In the Promomats user should be able to select country as Adriatic for all type
+of documents and above merging country should be deactivated.
+Above mentioned country should be visible for State/Provence field when user
+select the country Adriatic
+Setup connection with Veeva vault Promomats test environment with Lynx CRM 
+full sandbox for the testing of CLM and Approved email.
+Update the configuration for Material lifecycle for merging with Adriatic and 
+also check and update the configuration of other document type.
+
+Impact Analysis
+A new Cluster Country called Adriatic will be created.
+The following countries will be made inactive:
+Albania
+Bosnia and Herzegovina
+Croatia Montenegro
+Serbia
+Slovenia
+New State/Province records will be created for:
+Albania
+Bosnia and Herzegovina
+Croatia
+Montenegro
+Serbia Slovenia
+Field dependencies will be updated for these document types, and the Adriatic 
+Cluster Country will be linked to the appropriate State/Province values:
+Material
+Referenced Documents
+Multichannel Slide
+Multichannel Presentation
+Email Template
+Email Fragment
+All the data for above merging ountry should be updated in Veeva Vault Promomats 
+so that no issue occur in Lynx CRM system.
+User Actions, Entry Actions, and Entry Criteria for Albania, Bosnia and Herzegovina, 
+Croatia, Montenegro, Serbia, and Slovenia will be updated based on the requirement.
+The existing "Adriatic Workflow 1" workflow will be reviewed and updated as needed.
+Integrate with Lynx CRM in both test and production environment.
+Testing and validation will be carried out to ensure all document types, workflows, 
+lifecycle stages, and market-specific processes work correctly after the changes are implemented.
+inactive these in country and create as a state/province
+Albania Bosnia and Herzegovina Croatia Montenegro Serbia Slovenia
+
+for these countries state/province field is not there because they are
+individual country not a cluster how to make cluster countries
+go to state province Create Albania then map to Adriatic
+then go to field dependency create condition based on Adriatic country state/province
+is required and show picklist value Albania whenever we select Adriatic. do these for all remaining one also
+Bosnia and Herzegovina
+Croatia
+Montenegro
+Serbia
+Slovenia
+check and verify
+search for these countries in field dependency
+Albania
+Bosnia and Herzegovina
+Croatia
+Montenegro
+Serbia
+Slovenia
+if you find any one of them simply replace with Adriatic
+go to in every lifecycle and in check for every state check its user action, entry action.entry criteria
+if you find any one of them simply replace with Adriatic
+check workflow for these countries and if you find any condition in any step of 
+their workflow which is dependent in any of these countries
+simply update that condition as state/province instead of country
+note- here they did not make required instead of they make state/province value visible means all picklist value the state/province map to Adriatic country during creation of State/province are visible so you dont need to make required and apply picklist condition
