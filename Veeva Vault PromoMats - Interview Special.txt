@@ -52,6 +52,9 @@ Template Fragment-contain a resuable specific part of email not whole section th
 3-What is Permission sets?
 It is a collection of permission that controls access at the object level.
 ex-user can view, edit, delete a particular document.
+We can assign permission set to Security Profile and Application Role.
+In our application we generally assign to Security Profile not Application Role 
+b/c Application Role get permission through Lifecycle Role(Security Setting).
 
 4-What is security profile?
 It provides a system level access to user that define what action a user can do in vault.
@@ -89,7 +92,12 @@ ex-change lifecycle state
 Notification-Inform participant about assigned task
 ex-document ready for review
 Join-It is used before or after decision to combine the parallel tasking or to split the parallel tasking
-ex-
+ex- before decision for MA,RR
+now we will need decision for MA,RR Task but here is two task giving decision on same time(parallel tasking)
+we use JOIN here before their decision(after MATask,RRTask) Type-Join, Next Step-Decision:MA,RR
+ex- after decision MA,RR 
+suppose document only come to CD,HC after both MA,RA approved document 
+now we will use join here after MA,RR decision(Decision:MA,RR) Type-Join-2, Next Step-CDTask HCTask Changes Required:Initiator
 End-The last step executed when we end the workflow
 
 7-What is application role and lifecycle role?
@@ -105,14 +113,16 @@ ex-Medical Affairs-HU
 It a mechanism that dynamically assign lifecycle role and document access to user based on 
 configured rules and document metadata such as country, product etc. How it works
 
-First Create Application Role(Medical Affairs)
-Material Review and Approval->Role->Create Lifecycle Role (Medical Affairs-HU) 
-and attach application role to it and Enable DAC All Users and Group
-example
-I would configure a sharing rule based on the Country field. 
-When a user selects required country and starts the workflow, the rule checks 
-for matching document metadata, such as Country and grants all the security setting 
-permission to the user associated with that role according to the document state.
+First I create application role why we creating this because we will need to give 
+application role to user in their user role setup
+then we create a lifecycle role and attact our newly created application role to it, 
+configure their sharing rule based on country and document type
+Enable dac all user and groups
+Now we assign lifecycle role to permission through security settings 
+for each state for ex- in draft we assign edit view delete.
+Now we assign a user our application role and give country and document type
+Now the user get all the permission our lifecycle role has for that state 
+ex user can view edit delete a document in draft state
 
 9-Explain User Action, Security Setting, Entry Criteria, Entry Actions?
 Security Settings-It applies on a document level what a user can do 
@@ -176,8 +186,6 @@ document by lifecycle state
 document approved this month
 document expiring soon
 active workflow
-
-
 
 20-What is Vault loader? difference between loader vs bulk action?
 you have to update/load a user account metadata field through a csv file
