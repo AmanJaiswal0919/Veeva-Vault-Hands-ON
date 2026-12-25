@@ -40,7 +40,7 @@ medcomm-for medical and scientific document
 rim-regulatory information management for manages regulatory registration and submission 
 qms-qualitydocs for manages sops and quality related document.
 
-What is document types?
+3-What is document types?
 
 Material-complete content used for marketing purposes-product brouchure pdf
 Multichannel Presentation-combines multiple slide into one presentation-product information presentation
@@ -49,29 +49,29 @@ Email Template-contain overall email structure-new product information email
 Email Fragment-contain a resuable content of email that can be inserted into an email template-Header Section
 Template Fragment-contain a resuable specific part of email not whole section that can be inserted into an email template-Header, Footer, logo
 
-3-What is Permission sets?
+4-What is Permission sets?
 It is a collection of permission that controls access at the object level.
 ex-user can view, edit, delete a particular document.
 We can assign permission set to Security Profile and Application Role.
 In our application we generally assign to Security Profile not Application Role 
 b/c Application Role get permission through Lifecycle Role(Security Setting).
 
-4-What is security profile?
+5-What is security profile?
 It provides a system level access to user that define what action a user can do in vault.
 Standard profile-provided by veeva like business admin
 custom profile-create by admin like business admin+crm publishing
 
-5-What is security policy?
+6-What is security policy?
 It is used to control user from authentication and password related rules to protect vault
 from unauthorized access.
 SSO Basic- required email and password to login
 SSO Azure- required only email to login
 
-6-What is lifecycle?
+7-What is lifecycle?
 It defines the different stages of a document or object goes through during its entire life creation to retirement.
 ex Material and Review Lifecycle-document lifecycle
 
-7-What is workflow?
+8-What is workflow?
 A workflow is an automated business process that manages review and approval task assignment 
 for a document ensuring business process are completed efficient and compliant.
 Note- Workflow is TASK based and Lifecycle is State based.
@@ -100,16 +100,15 @@ suppose document only come to CD,HC after both MA,RA approved document
 now we will use join here after MA,RR decision(Decision:MA,RR) Type-Join-2, Next Step-CDTask HCTask Changes Required:Initiator
 End-The last step executed when we end the workflow
 
-7-What is application role and lifecycle role?
+9-What is application role and lifecycle role?
 It is a logical grouping of a user with same business responsibilities it helps assign workflow task,
 document sharing to a group instead of individual user
 ex-Medical Affairs
-
 It is a document level role that define what kind of a permission a user has on the documents during 
 each of its lifecycle state
 ex-Medical Affairs-HU
 
-8-What is DAC?
+10-What is DAC?
 It a mechanism that dynamically assign lifecycle role and document access to user based on 
 configured rules and document metadata such as country, product etc. How it works
 
@@ -124,7 +123,7 @@ Now we assign a user our application role and give country and document type
 Now the user get all the permission our lifecycle role has for that state 
 ex user can view edit delete a document in draft state
 
-9-Explain User Action, Security Setting, Entry Criteria, Entry Actions?
+11-Explain User Action, Security Setting, Entry Criteria, Entry Actions?
 Security Settings-It applies on a document level what a user can do 
 when a document in a particular lifecycle state.
 ex-Draft->Lifecycle role (Initiator)=create,edit,view,delete.
@@ -135,11 +134,11 @@ ex-Draft->all required field are completed
 Entry Action-A action vault auto performs when a document enter in a particular lifecycle state.
 ex-In Review when a document enter in review auto start medical review workflow and send an email to reviewer
 
-10-What is picklists?
+12-What is picklists?
 It is predefined list of values that user can select from a field instead of typing text field
 -prevent spelling mistake
 
-11-DEPLOYMENT
+13-DEPLOYMENT
 Test Environment Admin->Deployment->Outbound Package->Click Create package name & description-> 
 Click Add component search for the workflow you made include any dependency if you have
 like component picklist, fields if they are not already in production save the package 
@@ -150,23 +149,23 @@ verify that the deployment completed successfully
 outbound package->in source vault, used to export configuration
 inbound package->in target vault, used to import configuration
 
-12-what is create domain user and why we need to check domain user before creating a user account?
+14-what is create domain user and why we need to check domain user before creating a user account?
 It used to create a new user within a specific vault module before creating a new user we check 
 domain user to see whether the user exist in another module within the same credential or not.
 
-13- what is mlr workflow?
+15- what is mlr workflow?
 A workflow involving medical, legal and regulatory reviewers to approve the promotional content.
 
-14-what is application licensing or licence type?
+16-what is application licensing or licence type?
 It determines the level of access and fuctionality a user have within a vault
 full user-create, edit, view participate in workflow
 read-only user-only view and cannot participate in workflow
 external user-for agencies, vendors, partner limited access to assigned documents and tasks
 
-15-which field mandatory to fill during user creation?
+17-which field mandatory to fill during user creation?
 firstname, lastname, username, email, language, local, timezone, security profile
 
-16-What is Approved Email?
+18-What is Approved Email?
 Approved Email is a feature used to manage and approve email content that will be sent to HCP(Health Care Professional).
 First CRM team create the email content  which is managed through Promomats and goes through a approval process
 (mlr workflow) then approved content is made available to CRM system then CRM user sends that approved email to HCP.
@@ -174,12 +173,12 @@ Email Template-the complete email structure header+footer+body+logo
 Email Fragment-product disclaimer, safety information.
 Template Fragment- a standard(particular) header or footer
 
-17-What is Report?
+19-What is Report?
 A report is used to retrieve and display data specific vault data in a structured way
 ex-document expiring in next 30 days
 the report list those documents with their names, owners and expiry dates.
 
-18-What is Dashboard?
+20-What is Dashboard?
 A Dashboard is a visual representation of important data usually using multiple reports, charts,metrics and other components.
 ex-promomats dashboard
 document by lifecycle state
@@ -187,7 +186,7 @@ document approved this month
 document expiring soon
 active workflow
 
-20-What is Vault loader? difference between loader vs bulk action?
+21-What is Vault loader? difference between loader vs bulk action?
 you have to update/load a user account metadata field through a csv file
 It is an important Veeva Vault capability used to efficient load,update and export data 
 in bulk rather than entering records manually.
@@ -201,10 +200,10 @@ records efficiently.
 ex-you have 1000 documents in Draft want to move to the next lifecycle state(in review)
 
 
-21-Explain End to End a Business Requirement?
+22-Explain End to End a Business Requirement?
 India wali Recuirement Devanshi wal
 
-22-Explain a Go-Live Recuirment ?
+23-Explain a Go-Live Recuirment ?
 Business Requirement-We needed to configure a document review workflow with two paths
 based on promotion type-Promotional and non Promotional
 Acc to Visio
@@ -226,7 +225,7 @@ create a script and evidence like unit testing,system testing
 and Guide like-user guide,module guide,admin guide
 Techinal documentation like TDD,CR
 
-23 explain end to end requirement delivery process?
+24 explain end to end requirement delivery process?
 When a new requirement came you can see that requirement in Analyse TMA tab 
 after that you have 3 days to provide analyse but best practice is do in 2days
 if a case come like you dont exactly about the requirement you can take poc points 
@@ -249,7 +248,7 @@ Ready for Prod: Send the required evidence and notification to the responsible a
 Production: Deploy, perform validation, and update the requirement to Delivered in Prod.
 
 
-24-Difference between Picklist vs Field vs Object?
+25-Difference between Picklist vs Field vs Object?
 Object- What are we managing
 An object represent a business entity or record in Vault
 Field- What information do we capture
@@ -257,7 +256,7 @@ A Field defines a specific piece of information that needs to be captured for an
 Picklist- what value can the user select
 A Picklist provides a predefined set of values that can be selected for a field
 
-25- What is Promotion Type and Document Types?
+26-What is Promotion Type and Document Types?
 Promotion Type- It is a document metadata field used to categorize a document based on its use.
 Promotional Document- to promote a pharma product to a pharma audiense such as hcp
 ex-Advertisement, Brochure etc.
@@ -267,13 +266,13 @@ Document Types- It is used to classify a document based on its classification we
 define associated metadata, lifecycle, workflow and security setting for a document.
 ex-Material, Material GMPA, Multichannel Slides, Multichannel Presentation, Reference Document etc.
 
-26-what is Vault api name for metadata field?
+27-what is Vault api name for metadata field?
 The Vault API name is unique technical name of a metadata field.Its different from the user facing
 field label name It is used in API request to read and update the field we can find the api name 
 for a metadata field from a  configuration document field in admin.
 Like Promotion Type-> promotion_type__v, Type of Workflow->
 
-27-what is versioning in veeva vault? difference between major and minor version?
+28-what is versioning in veeva vault? difference between major and minor version?
 Document versioning maintains a history of changes made to a document. In Vault, versions 
 help users track revisions and identify which version is approved for use.
 Example:
@@ -286,7 +285,7 @@ Aman Jaiswal behalf of Testuser1 (Workflow owner name)
 Completed on(Workflow completed date) If its not completed means draft in review in approval state you can see started on (workflow start date) instead of completed on
 1.1 again upload a new word file in approved for use state And state change approved for use to draft.
 
-28-Atomic Security
+29-Atomic Security
 Suppose a user has multiple role permission to start the workflow with the help of Atomic Security we decide which role will 
 able to start the workflow and which are not  through hide, execute action for workflow button.
 What I do is-
@@ -300,7 +299,7 @@ Other wise user didn't get initiator li on that document hence workflow button i
 That's why you got ritm after initiator role problem solve because workflow button is hide by default
 only available for initiator for that country in draft state
 
-29-Job in Promomats
+30-Job in Promomats
 Admin->Operations->Title(anything-India Market),Schedule-Daily,choose specific timezone
 Time-8:00PM IST(India Standard time),Action-State Change, Lifecycle-Material Review and Approval,
 Document Version-Absolute Latest, Current State-Draft, Destination State-Approved for Use,
@@ -320,7 +319,7 @@ go to document field choose field and Tick any picklist value which you want to 
 
 Document Type-It defines what kind of document you are creating or uploading this we can create a document type and subtype through add child option here we define document number format, lifecycle which is available under this Type and subtype, and for which country user group this type and subtype available.
 
-Subtypes and Group
+32-Subtypes and Group
 Go to User Groups->Groups->Create HelloUsers and Configuration->Document Types->In Material types add child Wizag now assign Hellousers group to one of user take delegate now that user will see Wizag subtype at the time of placeholder creation in Material Type. Field Dependencies-It controls the available values of one field based on value selected in another field
 
 Admin->Configuration->Field Dependencies
@@ -338,7 +337,7 @@ In this we arrange a field order in a section(like General, Piece detail) which 
 
 -------------------------------------------------------------------------------------------------------------------------------
 
-Interview Scenario based Questions-
+33-Interview Scenario based Questions-
 
 Problem1-Initiator is not able to select the participant after start the workflow by clicking start workflow button.
 Scenario1-Initiator not able to select the required user for a particular role.
@@ -384,3 +383,7 @@ Sol-
 User Action- The workflow has not been added in user action.
 Atomic Security-By Default Hide, Only that market initiator can see so assign user to a Initiator for that market
 no other role can see other than initiator because for initiator its execute in atomic security configuration.
+
+--------------------------------------------------------------------------------------------------------------------------------------
+
+34-Explain any 5 jira requirment you did in your last project?
