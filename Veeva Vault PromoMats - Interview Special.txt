@@ -350,12 +350,11 @@ check if user account is inactive and user profile read only user cannot partici
 check user dac exact same as the auto managed group which we need to enter in particular role
 medical reviewer role so if you want to select all user once which have medical reviewer so everyone has same dac.
 
-Scenario2-Initiator not able to see the particular role for selection of user.
+Scenario2-Initiator not able to see the participant label for selection of user.
 answer-
-check start step rule dependency
-whether you forget to made at the time of participants making
-Not here in Scenario1-no configuration change required handle through incident or RITM.
-Scenarion2-configuration change required so jira need to be raised.
+configuration change required so jira need to be raised.
+after jira check workflow configuration check whether you made it or not
+and then start step rule is its hidden due to some kind of condition
 
 Problem2-A document is stuck In Review state How would you troubleshoot it.
 answer-
@@ -375,9 +374,15 @@ Assign each task to the appropriate user or lifecycle role.
 Add a Join to wait for the required branches.
 Add a Decision to evaluate the verdicts.
 Route all-approved documents forward and changes-required documents back for rework.
+
 Problem5-A document is in Approved for Use at version 1.0 the user want to make some change what will you do
 and reclassification from material to multichannel slide will cause its version  always?
 
 Problem 5-User not able to see task but getting notification
 sol-security setting give them first two permission view document, view content
 
+Problem 6- A workflow start button is not visible to user in Draft State.
+Sol- 
+User Action- The workflow has not been added in user action.
+Atomic Security-By Default Hide, Only that market initiator can see so assign user to a Initiator for that market
+no other role can see other than initiator because for initiator its execute in atomic security configuration.
