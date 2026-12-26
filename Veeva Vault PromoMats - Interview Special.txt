@@ -484,20 +484,20 @@ Update the configuration for Material lifecycle for merging with Adriatic and
 also check and update the configuration of other document type.
 
 Impact Analysis
-A new Cluster Country called Adriatic will be created.
-The following countries will be made inactive:
+a)A new Cluster Country called Adriatic will be created.
+b)The following countries will be made inactive:
 Albania
 Bosnia and Herzegovina
 Croatia Montenegro
 Serbia
 Slovenia
-New State/Province records will be created for:
+c)New State/Province records will be created for:
 Albania
 Bosnia and Herzegovina
 Croatia
 Montenegro
 Serbia Slovenia
-Field dependencies will be updated for these document types, and the Adriatic 
+d)Field dependencies will be updated for these document types, and the Adriatic 
 Cluster Country will be linked to the appropriate State/Province values:
 Material
 Referenced Documents
@@ -507,7 +507,7 @@ Email Template
 Email Fragment
 All the data for above merging ountry should be updated in Veeva Vault Promomats 
 so that no issue occur in Lynx CRM system.
-User Actions, Entry Actions, and Entry Criteria for Albania, Bosnia and Herzegovina, 
+e)User Actions, Entry Actions, and Entry Criteria for Albania, Bosnia and Herzegovina, 
 Croatia, Montenegro, Serbia, and Slovenia will be updated based on the requirement.
 The existing "Adriatic Workflow 1" workflow will be reviewed and updated as needed.
 Integrate with Lynx CRM in both test and production environment.
@@ -516,18 +516,19 @@ lifecycle stages, and market-specific processes work correctly after the changes
 inactive these in country and create as a state/province
 Albania Bosnia and Herzegovina Croatia Montenegro Serbia Slovenia
 
-for these countries state/province field is not there because they are
+f)for these countries state/province field is not there because they are
 individual country not a cluster how to make cluster countries
 go to state province Create Albania then map to Adriatic
 then go to field dependency create condition based on Adriatic country state/province
-is required and show picklist value Albania whenever we select Adriatic. do these for all remaining one also
+is required and show picklist value Albania whenever we select Adriatic.
+do these for all remaining one also
 Bosnia and Herzegovina
 Croatia
 Montenegro
 Serbia
 Slovenia
 check and verify
-search for these countries in field dependency
+g)search for these countries in field dependency
 Albania
 Bosnia and Herzegovina
 Croatia
@@ -535,9 +536,11 @@ Montenegro
 Serbia
 Slovenia
 if you find any one of them simply replace with Adriatic
-go to in every lifecycle and in check for every state check its user action, entry action.entry criteria
+h)go to in every lifecycle and in check for every state check its user action, entry action.entry criteria
 if you find any one of them simply replace with Adriatic
 check workflow for these countries and if you find any condition in any step of 
 their workflow which is dependent in any of these countries
 simply update that condition as state/province instead of country
-note- here they did not make required instead of they make state/province value visible means all picklist value the state/province map to Adriatic country during creation of State/province are visible so you dont need to make required and apply picklist condition
+note- here they did not make required instead of they make state/province value visible means 
+all picklist value the state/province map to Adriatic country during creation of State/province 
+are visible so you dont need to make required and apply picklist condition
