@@ -404,52 +404,52 @@ If Medical Affairs Head (Approver) if they approve then it will go to Approve fo
 if they reject then it will go to Initiator again for correction In Review State.
 
 Impact Analysis
-A specification document will be created for the workflow "GMPA Japan Review (Sevasemten)"
+a)A specification document will be created for the workflow "GMPA Japan Review (Sevasemten)"
 based on the Visio diagram provided in the requirement. (general whenever we make workflow) 
 The workflow will be configured in the Development (Dev) environment according to the approved 
 Visio design, followed by a Demo.
-The new lifecycle roles will use the same sharing rules as the existing GMPA roles.
+b)The new lifecycle roles will use the same sharing rules as the existing GMPA roles.
 For example, the Initiator GMPA. (if already role exist in required lifecycle we use 
 the same configuration logic for the new role also)
-The document due date will follow the existing GMPA logic and will be calculated
+c)The document due date will follow the existing GMPA logic and will be calculated
 as Task Creation Date + 10 Days. (All the task in GMPA we checked and found that 
 follow this so we use same here)A new value, "GMPA Japan Review (Sevasemten)", will be
 added to the Type of Workflow picklist for the GMPA market.
-We will add new value "GMPA Japan Review (Sevasemten)" in the Field Dependency 
+d)We will add new value "GMPA Japan Review (Sevasemten)" in the Field Dependency 
 of GMPA and Picklist equals "Type of Workflow".
 (we create new picklist value for type of workflow field and create a field dependency 
 for it to make workflow available only when this picklist value is selected) User actions 
 will be configured and implemented as defined in the requirements.
 (add the user action for this workflow to make workflow available for Initiator in Draft State) 
-A Data Collection file will be created for the new roles, and the document states in the
+e)A Data Collection file will be created for the new roles, and the document states in the
 Visio will be updated according to the table provided below. (make data collection for user 
 to aware them what security setting we gave to workflow roles if they want any change they will communicate with us
-Previous Document States
+f)Previous Document States
 Draft
 In Review
 In Approval
 Approved for Use
-New Document States.
+g)New Document States
 Draft
 Submitted for Review State
 Validated
 Submitted for Validation Statel
 (In GMPA We dont have Previous Document States states instead of we have New Document 
 States thatswhy we mentioned here in jira so user are able to aware about this)
-We will Create new roles with lifecycle roles and Application roles as mentioned below.
-Workflow role label
+h)We will Create new roles with lifecycle roles and Application roles as mentioned below.
+h-1)Workflow role label
 Initiator GMPA
 Medical Manager
 Medical Affairs Head
-Lifecycle Roles
+h-2)Lifecycle Roles
 Initiator GMPA-Japan
 Medical Manager-GMPA-Japan Medical Affairs Head-GMPA-Japan
-Application Roles
-"Initiator GMPA-Japan
+h-3)Application Roles
+Initiator GMPA-Japan
 Medical Manager-GMPA-Japan
 Medical Affairs Head-GMPA-Japan
 
-we give same permission (security setting and Sharing rule) for newly created role
+i)we give same permission (security setting and Sharing rule) for newly created role
 Initiator GMPA-Japan to already existing role Initiator GMPA
 we give same permission (security setting and Sharing rule) for newly created role
 Medical Manager-GMPA-Japan to already existing role Medical Manager GMPA (but there 
