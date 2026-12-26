@@ -293,18 +293,10 @@ for a metadata field from a  configuration document field in admin.
 Like Promotion Type-> promotion_type__v, Type of Workflow->
 
 28-what is versioning in veeva vault? difference between major and minor version?
-Document versioning maintains a history of changes made to a document. In Vault, versions 
-help users track revisions and identify which version is approved for use.
-Example:
--Document approved hoga major version update hoga 1 se 2 hoga
--Approved for use new version upload krne padh minor version update hoga 1.1 draft mein jayega
-0.1 placeholder creation
-0.2 upload a word file
-0.2 Malaysia-draft new(Workflow name)
-Aman Jaiswal behalf of Testuser1 (Workflow owner name)
-Completed on(Workflow completed date) If its not completed means draft in review in approval state you 
-can see started on (workflow start date) instead of completed on
-1.1 again upload a new word file in approved for use state And state change approved for use to draft.
+Document versioning maintains a history of changes made to a document.
+two types version-
+major-it is generally created when an approved document goes through a new revision cycle 
+minor-it is created when changes or update are made within the same version
 
 29-Atomic Security
 Suppose a user has multiple role permission to start the workflow with the help of Atomic Security we decide which role will 
