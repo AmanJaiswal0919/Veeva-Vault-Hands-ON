@@ -215,7 +215,30 @@ and start load
 in update we select migration mode in user which is object select record mode, in document select document mode
 
 22-Explain End to End a Business Requirement?
-India wali Recuirement Devanshi wal
+
+Restrict Email Notifications at the Workflow Level(INDIA) Problem
+Currently Suppose a user Aman involved in Promotional Workflow and Rahul involved in Non Promotional 
+Workflow but both user have in same group because both have same user setup permission
+example
+Aman have application role which is Medical Reviewer India Material
+Rahul also have application role which is Medical Reviewer India Material
+so group is Medical Reviewer-Material-India
+so whenever any workflow run both getting notification from both workflow
+but acc to business logic Aman required for promotional and Rahul required for Non Promotional
+oso this create a major business problem because in business they will enter group not individual users
+
+Actual Business Requirement
+EVO] [INDIA] - Restriction of email notifications at the workflow level requires a workflow-3931
+Could you please restrict email notifications at the workflow level? For example, someone involved in the 
+external communications workflow should only receive notifications for that specific workflow, and not for any others.
+
+Solution-
+we will create separate application role for both user
+like this for Aman Medical Reviewer-promo and for Rahul Medical Reviewer-nonpromo
+this approach will create separate group for both.
+like in Aman Case group is Medical Reviewer-promo-Material-India
+in Rahul case group is Medical Reviewer-nonpromo-Material-India
+so now Aman getting notification for Promotional Workflow and Rahul getting notification for Non-Promotional Workflow
 
 23-Explain a Go-Live Recuirment ?
 Business Requirement-We need to configure a document review and approval 
