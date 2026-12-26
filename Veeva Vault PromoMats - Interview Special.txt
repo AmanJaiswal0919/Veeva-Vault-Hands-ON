@@ -217,7 +217,7 @@ When Initiator initiate the document and select non-promotional in promotion typ
 then document goes to path-2 in review and come to RAR reviewer and then same structure follow like path-1.
 How to do deployment
 a)first we create all the application role and lifecycle role 
-b)create a picklist value  panama-prom and panama-nonprom for type of workflow field
+b)create a picklist value path1-prom and path2-nonprom for type of workflow field
 c)configure workflow for two paths when promotional is selected path-1 follow
 and when non-promotional is selected path-2 follow
 d)make workflow available by adding the workflow in User Action
