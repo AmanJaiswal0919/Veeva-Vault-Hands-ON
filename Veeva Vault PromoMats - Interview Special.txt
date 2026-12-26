@@ -222,6 +222,14 @@ c)configure workflow for two paths when promotional is selected path-1 follow
 and when non-promotional is selected path-2 follow
 d)make workflow available by adding the workflow in User Action
 e)prepare testing document like Script, Evidence, TDD, specification, data collection
+How we configure this thing in workflow
+we provide two instructions
+instruction 1 start path-1 for promotional workflow
+instruction 2 start path-2 for non-promotional workflow
+then provide all participant initiator name, Regulatory reviewer name, medical approver name, head compliance name
+in start step rule
+we hide regulatory reviewer name and instruction 2 for path-1 promotional workflow
+and hide medical approver name and instruction 1 for path-2 non-promotional workflow
 
 
 24 explain end to end requirement delivery process?
