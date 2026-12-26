@@ -175,8 +175,10 @@ Template Fragment- a standard(particular) header or footer
 
 19-What is Report?
 A report is used to retrieve and display data specific vault data in a structured way
-ex-document expiring in next 30 days
-the report list those documents with their names, owners and expiry dates.
+ex-fetch all the reference document of Albania,serbia,slovania which is in approved for use,draft state.
+go to report->create->documents->filter: Country in "Albania,Serbia,Slovania"
+Document status in "Approved for Use,Draft"
+Type equals "Reference Document"
 
 20-What is Dashboard?
 A Dashboard is a visual representation of important data usually using multiple reports, 
@@ -199,7 +201,18 @@ source vs target data(Reconciliation)->Perform post load verification(Verificati
 Bulk action- It is a functionality provided by vault that can allow authorized user to update multiple
 records efficiently.
 ex-you have 1000 documents in Draft want to move to the next lifecycle state(in review)
-
+example-go to loader->extract->entity type-documents,document types-reference document click extract
+prepare csv and give the exact same column name like extract file 
+id,country__v.name__v,srv_stateprovence__c.name__v
+123456,Adriatic,slovenia
+go to loader again->load->choose csv file, entity type-documents, action type-update, key field-ID
+select document migration mode then show map field click start load
+review everything after load successful
+for creation
+like we need to add product in user role setup
+prepare csv and choose entity type-user role setup,action type-create, no need select key field and migration mode show map field
+and start load
+in update we select migration mode in user which is object select record mode, in document select document mode
 
 22-Explain End to End a Business Requirement?
 India wali Recuirement Devanshi wal
