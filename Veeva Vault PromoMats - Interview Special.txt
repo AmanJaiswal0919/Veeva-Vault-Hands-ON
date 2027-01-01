@@ -130,9 +130,9 @@ ex-Draft->Lifecycle role (Initiator)=create,edit,view,delete.
 b)User Action-A action a user can do to change its current lifecycle state to a required lifecycle state.
 ex-add workflow in a start workflow start button
 c)Entry Criteria-A condition must be true before a document enter in a particular lifecycle state.
-ex-Draft->all required field are completed
+ex-for draft state if country is Adriatic then state/province field is not blank
 d)Entry Action-A action vault auto performs when a document enter in a particular lifecycle state.
-ex-In Review when a document enter in review auto start medical review workflow and send an email to reviewer
+ex-for draft state if country is Adriatic then expiration date field is filled using this formula
 
 12-What is picklists?
 It is predefined list of values that user can select from a field instead of typing text field
@@ -190,6 +190,17 @@ document expiring soon
 active workflow
 
 21-What is Vault loader? difference between loader vs bulk action?
+Veeva Vault Loader It is an important veeva vault capability used to efficient load, update and export data in bulk rather than entering record manually.
+Process
+
+Source Data (extract from source)->Data Mapping(map source field to vault field)->Validation (clean and validate data)->CSV Preparation (prepare a csv file)->Data Load(load data using vault loader) ->Verification(perform post load verification)
+
+ex-Update, the state/province field for all the reference document in 'Serbia', 'Slovania country which is in draft and approved for use state.
+
+Extract Data through Report(go to reports->create->Documents->filter: Country in Serbia, Slovania Document Status in 'Draft, Approved for Use'
+
+Type equals 'Reference Document")->Map the column name to vault api column name (id.country.state/province=id,country_v.name_v, srv_stateprovence c.name v) validate the data->CSV preparation->go to loader (load the csv file entity type-documents, action type-update, key field-ID, select the document migration mode then show map field the click load) ->perform post load verification.
+
 you have to update/load a user account metadata field through a csv file
 It is an important Veeva Vault capability used to efficient load,update and export data 
 in bulk rather than entering records manually.
@@ -336,6 +347,8 @@ That's why you got ritm after initiator role problem solve because workflow butt
 only available for initiator for that country in draft state
 
 30-Job in Promomats
+Job is a scheduled process that performs specific tasks in the Vault application without requiring manual intervention.
+
 Admin->Operations->Title(anything-India Market),Schedule-Daily,choose specific timezone
 Time-8:00PM IST(India Standard time),Action-State Change, Lifecycle-Material Review and Approval,
 Document Version-Absolute Latest, Current State-Draft, Destination State-Approved for Use,
@@ -345,6 +358,24 @@ Trigger Date Based On-Primary Documents Date
 Trigger Date-Expiration Date is on or before job run date
 
 31-Document Field explanation.
+It is a metadata field used to share information about a document.
+
+you can create field in particular document type
+-shared field(It is a document field which is used across multiple document types.) 
+-create a new field(if we want that field only for Particular document types)
+now create in Field Dependency
+
+-controlled by document type-if we want our field depend on particular document type
+
+-controlled by document field-if we want our field depend on another document field
+
+-controlled by document lifecycle-if we want our field depend on particular document lifecycle
+
+suppose we two field cartoon newtwork, ben10
+
+if we second option that another field is cartoon network and configure for its particular value
+
+so if we select cartoon network with that particular value only benie field is visible to us. we configure hidden, read-only, required and show only ben10 particular value also for that cartoon T newtwork particular value
 
 Document Field-It is a metadata field used to share information about a document.
 Admin->Configuration->Document Fields
@@ -356,6 +387,10 @@ go to document field choose field and Tick any picklist value which you want to 
 Document Type-It defines what kind of document you are creating or uploading this we can create a document type and subtype through add child option here we define document number format, lifecycle which is available under this Type and subtype, and for which country user group this type and subtype available.
 
 32-Subtypes and Group
+Subtype- it is more specific classification under a document type. like-Material subtype could be brochure
+
+Group-It group user of a specific country by assigning group to any user it make sure only those country user can see that document type or their subtype suppose-Document Type-Material->security tab->create document permission india users and do same for their subtype like brochure so only those user can see Material and their subtype brochure which has india user group.
+
 Go to User Groups->Groups->Create HelloUsers and Configuration->Document Types->In Material types add child Wizag now assign Hellousers group to one of user take delegate now that user will see Wizag subtype at the time of placeholder creation in Material Type. Field Dependencies-It controls the available values of one field based on value selected in another field
 
 Admin->Configuration->Field Dependencies
@@ -579,3 +614,45 @@ simply update that condition as state/province instead of country
 note- here they did not make required instead of they make state/province value visible means 
 all picklist value the state/province map to Adriatic country during creation of State/province 
 are visible so you dont need to make required and apply picklist condition
+
+India Business Requirement-Restriction of email notifications at the workflow level
+
+Understanding Problem-Suppose a user Aman involved in Promotional Workflow and Rahul involved in Non-Promotional Workflow both getting notification any workflow from these two but acc to business Aman should get only Promotional Workflow Notification and Rahul should get only Non-Promotional Workflow Notification
+
+solution- we checked and found that both workflow using same roles and we know business enter user in groups not as individual user like Regulatory Reviewer-India-Material (if user enter individual user they will not get this problem but that is very time consuming)
+
+Aman Regulatory Reviewer India Material
+
+Rahul Regulatory Reviewer India Material
+
+if we create separate application role for both the workflow the problem will get solve for that we need to create separate lifecycle role and keep the sharing
+
+Aman Regulatory Reviewer India Material
+
+rule same as before after that two group created Regulatory Reviewer-India-Material, Regulatory ReviewerNonProm-India-Material business can select either group acc to their requirement)
+
+Rahul Regulatory Reviewer-NonProm India Material
+
+so we created separate role and keep the sharing rule same for non-promotional workflow only and perform successful UAT and Production
+
+5503-MiddlEast
+
+There is 4 Path in Middle East workflow
+
+In 4 Path we have two path
+
+1->MA as initiator in Draft initiate the document->Medical Head in In Approval if reject then go to MA in In Approval->Approved for Use
+
+2->PM as initiator in Draft initiate the document->Medical Advisor in In Approval if reject then
+
+go to PM in In Approval->Approved for Use
+
+we have to add Medical Head Task after Medical Head Task in Path4 (2) sol-
+
+As per the requirement, we will add a new Medical Head Approver Task after the Medical Advisor Approver Task in the Speaker Slide Set workflow (Path 4).
+
+We will update visio and specification as per the requirement after confirmation with market. We will configure notification for the Medical Head Approver whenever the Medical Head Approver completes their assigned task.
+
+We will perform testing after implementing these changes to ensure that all configurations and workflow functionalities are working as expected.
+
+we dont create a data collection because we are not creating any new role here.
