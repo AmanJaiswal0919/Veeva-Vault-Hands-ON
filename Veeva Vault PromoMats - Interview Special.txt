@@ -28,14 +28,16 @@ through review and approval workflow.
 
 Modules in PromoMats
 
-1) Document Management 2)Workflow Management 3)Lifecycle Management 4)Security Management
-1) MLR Review-manage the medical, legal and regulatory review and approve the workflow process.
-2) User and Access Management-
-3) Reports & Dashboard-
-4) Approved Email-
+1) MLR Workflow
+2) User and Access Management
+3) Reports & Dashboard
+4) Approved Email
+5) Configuration,Library
 
 Veeva Vault has different modules because different business area has different requirements
 etmf-electronic trial master file for storing clinical trial documents
+clinical-
+promomats-
 medcomm-for medical and scientific document
 rim-regulatory information management for manages regulatory registration and submission 
 qms-qualitydocs for manages sops and quality related document.
@@ -51,10 +53,12 @@ into an email template-Header, Footer, logo
 
 4-What is Permission sets?
 It is a collection of permission that controls access at the object level.
-ex-
-We can assign permission set to Security Profile and Application Role.
+To provide more specific permission to user we give permission set.
+ex-We can assign permission set to Security Profile and Application Role.
 In our application we generally assign to Security Profile not Application Role 
 b/c Application Role get permission through Lifecycle Role(Security Setting).
+Object-
+Document-
 
 5-What is security profile?
 It provides a system level access to user that define what action a user can do in vault.
