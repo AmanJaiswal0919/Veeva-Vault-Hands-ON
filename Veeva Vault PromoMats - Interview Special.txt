@@ -363,10 +363,9 @@ those country user can see that document type or their subtype suppose-Document 
 ->security tab->create document permission india users and do same for their subtype like brochure 
 so only those user can see Material and their subtype brochure which has india user group.
 
-
-
 Field Layout-It control how document field are displayed or organized at the time of document creation.
-In this we arrange a field order in a section(like General, Piece detail) which order we want to see a field at the time of document creation
+In this we arrange a field order in a section(like General, Piece detail) which order we want to 
+see a field at the time of document creation
 
 -------------------------------------------------------------------------------------------------------------------------------
 
@@ -377,8 +376,7 @@ Scenario1-Initiator not able to select the required user for a particular role.
 answer-
 check user role setup the required role is not assigned to user
 check if user account is inactive and user profile read only user cannot participate
-check user dac exact same as the auto managed group which we need to enter in particular role
-medical reviewer role so if you want to select all user once which have medical reviewer so everyone has same dac.
+check user role setup same as sharing rule for that role
 
 Scenario2-Initiator not able to see the participant label for selection of user.
 answer-
@@ -396,6 +394,7 @@ answer-
 correct role is not assigned to user
 before user see their task the previous user must complete their task acc to workflow
 the required role is assigned to other user so it reach to wrong user
+check security setting first two permission must be enable view content, view document 
 
 Problem4-Three reviewer must approved a document in parallel. How would you configure the workflow.
 Configure a Parallel Split.
