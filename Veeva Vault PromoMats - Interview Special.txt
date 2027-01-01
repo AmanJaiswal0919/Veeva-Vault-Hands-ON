@@ -355,21 +355,15 @@ we configure hidden, read-only, required and show only ben10 particular value al
 
 
 32-Subtypes and Group
-Subtype- it is more specific classification under a document type. like-Material subtype could be brochure
+Subtype- it is more specific classification under a document type. 
+like-Material subtype could be brochure
 
-Group-It group user of a specific country by assigning group to any user it make sure only those country user can see that document type or their subtype suppose-Document Type-Material->security tab->create document permission india users and do same for their subtype like brochure so only those user can see Material and their subtype brochure which has india user group.
+Group-It group user of a specific country by assigning group to any user it make sure only 
+those country user can see that document type or their subtype suppose-Document Type-Material
+->security tab->create document permission india users and do same for their subtype like brochure 
+so only those user can see Material and their subtype brochure which has india user group.
 
-Go to User Groups->Groups->Create HelloUsers and Configuration->Document Types->In Material types add child Wizag now assign Hellousers group to one of user take delegate now that user will see Wizag subtype at the time of placeholder creation in Material Type. Field Dependencies-It controls the available values of one field based on value selected in another field
 
-Admin->Configuration->Field Dependencies
-there are three type you can control a field 1) Controlled by document type 2) Controlled by document field 3) Controlled by document lifecycle mostly we use Controlled by document field means we can control a field value based on another field value
-ex-we create two field Cartoon Network and Ben10
-
-select Controlled by document field
-then select document type (Material) and Controlling field(cartoon network)
-we can control two ways through field and picklist
-
-Configure through field when cartoon network value is yes then only ben 10 field is visible (there is more option like hidden, required,read only) Configure through picklist when cartoon network value is yes then only ben 10 field value Upgrade alien is available
 
 Field Layout-It control how document field are displayed or organized at the time of document creation.
 In this we arrange a field order in a section(like General, Piece detail) which order we want to see a field at the time of document creation
