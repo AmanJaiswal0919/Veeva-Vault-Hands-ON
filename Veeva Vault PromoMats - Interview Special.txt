@@ -57,8 +57,15 @@ To provide more specific permission to user we give permission set.
 ex-We can assign permission set to Security Profile and Application Role.
 In our application we generally assign to Security Profile not Application Role 
 b/c Application Role get permission through Lifecycle Role(Security Setting).
-Object-
-Document-
+
+Object-It is a structure used to store and manage business data in form of field and records
+Like product we have different field to fill and each field have 100s row
+product(table)-object,field-column,row value-record
+permission set has field and column but it is not a object its a security component
+workflow-not a object doesnt have field and records
+
+Document-It is a digital asset or file which is uploaded,stored,reviewed,approved
+and managed in veeva vault. It has its own metadata field name,number,type etc.
 
 5-What is security profile?
 It provides a system level access to user that define what action a user can do in vault.
