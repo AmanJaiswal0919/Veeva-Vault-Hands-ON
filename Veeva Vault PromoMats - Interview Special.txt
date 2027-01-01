@@ -107,8 +107,9 @@ ex- before decision for MA,RR
 now we will need decision for MA,RR Task but here is two task giving decision on same time(parallel tasking)
 we use JOIN here before their decision(after MATask,RRTask) Type-Join, Next Step-Decision:MA,RR
 ex- after decision MA,RR 
-suppose document only come to CD,HC after both MA,RA approved document 
-now we will use join here after MA,RR decision(Decision:MA,RR) Type-Join-2, Next Step-CDTask HCTask Changes Required:Initiator
+suppose document only come to both on same time CD,HC after both MA,RA approved document(split tasking)
+now we will use join here after MA,RR decision(Decision:MA,RR) Type-Join-2, Next Step-CDTask HCTask 
+Changes Required:Initiator
 k)End-The last step executed when we end the workflow
 
 9-What is application role and lifecycle role?
@@ -131,7 +132,9 @@ Enable dac all user and groups
 Now we assign lifecycle role to permission through security settings 
 for each state for ex- in draft we assign edit view delete.
 Now we assign a user our application role and give country and document type
-Now the user get all the permission our lifecycle role has for that state 
+in their user role setup
+Now the user get all the permission same as our lifecycle role has through 
+user role setup for that particular state 
 ex user can view edit delete a document in draft state
 
 11-Explain User Action, Security Setting, Entry Criteria, Entry Actions?
@@ -151,18 +154,19 @@ It is predefined list of values that user can select from a field instead of typ
 
 13-DEPLOYMENT
 Test Environment Admin->Deployment->Outbound Package->Click Create package name & description-> 
-Click Add component search for the workflow you made include any dependency if you have
+Click Add component search for the workflow you made and include any dependency if you have
 like component picklist, fields if they are not already in production save the package 
 and click export to generate the deployment package
 Production Environment=Admin->Deployment->Inbound Package->Click Import Package and upload
-the exported package->then click on validate check validate logs if anything block or stauts not in target->click deploy
-check deployment logs and verify that the deployment completed successfully
+the exported package->then click on validate check validate logs if anything block or stauts 
+not in target->click deploy check deployment logs and verify that the deployment completed successfully
 outbound package->in source vault, used to export configuration
 inbound package->in target vault, used to import configuration
 
 14-what is create domain user and why we need to check domain user before creating a user account?
 It used to create a new user within a specific vault module before creating a new user we check 
 domain user to see whether the user exist in another module within the same credential or not.
+If its available vault auto fetch all details from that module so we don't need to manually enter.
 
 15- what is mlr workflow?
 A workflow involving medical, legal and regulatory reviewers to approve the promotional content.
@@ -185,7 +189,7 @@ Email Fragment-product disclaimer, safety information.
 Template Fragment- a standard(particular) header or footer
 
 19-What is Report?
-A report is used to retrieve and display data specific vault data in a structured way
+A report is used to retrieve and display specific vault data in a structured way
 ex-fetch all the reference document of Albania,serbia,slovania which is in approved for use,draft state.
 go to report->create->documents->filter: Country in "Albania,Serbia,Slovania"
 Document status in "Approved for Use,Draft"
@@ -194,75 +198,40 @@ Type equals "Reference Document"
 20-What is Dashboard?
 A Dashboard is a visual representation of important data usually using multiple reports, 
 charts,metrics and other components.
-ex-promomats dashboard
-document by lifecycle state
-document approved this month
-document expiring soon
-active workflow
+ex-Australia dashboard
+report count active user in Australia
+report count inactive user in Australia
+report count user has business admin and full user license 
+report count of external and read-only user 
+these all report make upto a dashboard which represent all these data visually
 
 21-What is Vault loader? difference between loader vs bulk action?
-Veeva Vault Loader It is an important veeva vault capability used to efficient load, update and export data in bulk rather than entering record manually.
-Process
-
-Source Data (extract from source)->Data Mapping(map source field to vault field)->Validation (clean and validate data)->CSV Preparation (prepare a csv file)->Data Load(load data using vault loader) ->Verification(perform post load verification)
-
-ex-Update, the state/province field for all the reference document in 'Serbia', 'Slovania country which is in draft and approved for use state.
-
-Extract Data through Report(go to reports->create->Documents->filter: Country in Serbia, Slovania Document Status in 'Draft, Approved for Use'
-
-Type equals 'Reference Document")->Map the column name to vault api column name (id.country.state/province=id,country_v.name_v, srv_stateprovence c.name v) validate the data->CSV preparation->go to loader (load the csv file entity type-documents, action type-update, key field-ID, select the document migration mode then show map field the click load) ->perform post load verification.
-
-you have to update/load a user account metadata field through a csv file
-It is an important Veeva Vault capability used to efficient load,update and export data 
-in bulk rather than entering records manually.
+Veeva Vault Loader It is an important veeva vault capability used to efficient load, 
+update and export data in bulk rather than entering record manually.
 Manually entry would be Time-Consuming, Repetitive, Prone to human errors
 Process
-Extract data from source(Source Data)->Map source field to vault field(Data mapping)->Clean and validate data(Validation)->
-prepare CSV(CSV Preparation)->load data using vault loader(Data Load)->compare data for data consistency of 
-source vs target data(Reconciliation)->Perform post load verification(Verification)
-Bulk action- It is a functionality provided by vault that can allow authorized user to update multiple
-records efficiently.
-ex-you have 1000 documents in Draft want to move to the next lifecycle state(in review)
-example-go to loader->extract->entity type-documents,document types-reference document click extract
-prepare csv and give the exact same column name like extract file 
-id,country__v.name__v,srv_stateprovence__c.name__v
-123456,Adriatic,slovenia
-go to loader again->load->choose csv file, entity type-documents, action type-update, key field-ID
-select document migration mode then show map field click start load
-review everything after load successful
+Source Data (extract from source)->Data Mapping(map source field to vault field)
+->Validation (clean and validate data)->CSV Preparation (prepare a csv file)
+->Data Load(load data using vault loader) ->Verification(perform post load verification)
+
+ex-Update, the state/province field for all the reference document in 'Serbia', 'Slovania country
+which is in draft and approved for use state.
+
+Extract Data through Report(go to reports->create->Documents->filter: Country in Serbia, Slovania 
+Document Status in 'Draft, Approved for Use' Type equals 'Reference Document")
+->Map the column name to vault api column name (id.country.state/province=id,
+country_v.name_v, srv_stateprovence c.name_v) validate the data->CSV preparation->go to loader
+(load the csv file entity type-documents, action type-update, key field-ID, select the document 
+migration mode then show map field the click load) ->perform post load verification.
+
 for creation
 like we need to add product in user role setup
-prepare csv and choose entity type-user role setup,action type-create, no need select key field and migration mode show map field
-and start load
-in update we select migration mode in user which is object select record mode, in document select document mode
+prepare csv and choose entity type-user role setup,action type-create, no need 
+select key field and migration mode show map field and start load
+In update we select migration mode in user which is object select record mode, 
+in document select document mode
 
-22-Explain End to End a Business Requirement?
-
-Restrict Email Notifications at the Workflow Level(INDIA) Problem
-Currently Suppose a user Aman involved in Promotional Workflow and Rahul involved in Non Promotional 
-Workflow but both user have in same group because both have same user setup permission
-example
-Aman have application role which is Medical Reviewer India Material
-Rahul also have application role which is Medical Reviewer India Material
-so group is Medical Reviewer-Material-India
-so whenever any workflow run both getting notification from both workflow
-but acc to business logic Aman required for promotional and Rahul required for Non Promotional
-oso this create a major business problem because in business they will enter group not individual users
-
-Actual Business Requirement
-EVO] [INDIA] - Restriction of email notifications at the workflow level requires a workflow-3931
-Could you please restrict email notifications at the workflow level? For example, someone involved in the 
-external communications workflow should only receive notifications for that specific workflow, and not for any others.
-
-Solution-
-we will create separate application role for both user
-like this for Aman Medical Reviewer-promo and for Rahul Medical Reviewer-nonpromo
-this approach will create separate group for both.
-like in Aman Case group is Medical Reviewer-promo-Material-India
-in Rahul case group is Medical Reviewer-nonpromo-Material-India
-so now Aman getting notification for Promotional Workflow and Rahul getting notification for Non-Promotional Workflow
-
-23-Explain a Go-Live Recuirment ?
+22-Explain a Go-Live Recuirment ?
 Business Requirement-We need to configure a document review and approval 
 workflow for panama market based on its metadata field Promotion Type.
 Acc to Visio
@@ -325,8 +294,7 @@ A Picklist provides a predefined set of values that can be selected for a field
 Promotion Type- It is a document metadata field used to categorize a document based on its use.
 Promotional Document- to promote a pharma product to a pharma audiense such as hcp
 ex-Advertisement, Brochure etc.
-Non Promotional-
-ex-
+
 Document Types- It is used to classify a document based on its classification we can 
 define associated metadata, lifecycle, workflow and security setting for a document.
 ex-Material, Material GMPA, Multichannel Slides, Multichannel Presentation, Reference Document etc.
@@ -377,25 +345,14 @@ you can create field in particular document type
 now create in Field Dependency
 
 -controlled by document type-if we want our field depend on particular document type
-
 -controlled by document field-if we want our field depend on another document field
-
 -controlled by document lifecycle-if we want our field depend on particular document lifecycle
 
 suppose we two field cartoon newtwork, ben10
-
 if we second option that another field is cartoon network and configure for its particular value
+so if we select cartoon network with that particular value only ben10 field is visible to us. 
+we configure hidden, read-only, required and show only ben10 particular value also for that cartoon network particular value
 
-so if we select cartoon network with that particular value only benie field is visible to us. we configure hidden, read-only, required and show only ben10 particular value also for that cartoon T newtwork particular value
-
-Document Field-It is a metadata field used to share information about a document.
-Admin->Configuration->Document Fields
--go to the required document type ex-Material
-there is two types of define a field using a shared field(already existing field in system) or create a new field
--if you are creating a new field you need to choose field type(number, picklist), field label, display section, maximum length.
-go to document field choose field and Tick any picklist value which you want to see by default in that field If the field type picklist like INN field by default value NO INN for Material Type
-
-Document Type-It defines what kind of document you are creating or uploading this we can create a document type and subtype through add child option here we define document number format, lifecycle which is available under this Type and subtype, and for which country user group this type and subtype available.
 
 32-Subtypes and Group
 Subtype- it is more specific classification under a document type. like-Material subtype could be brochure
