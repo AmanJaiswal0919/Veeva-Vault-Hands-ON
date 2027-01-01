@@ -70,6 +70,15 @@ Controlled By yeh field kis padh dependent hai Control yeh kis field ko control 
 Type-Material Field-CartoonNetwork ok select No Field DisneyNet is visible Document Field->
 DisneyNet and tick any picklist value for auto populate like PowerRanger in our case
 
+5)
+Document Field-It is a metadata field used to share information about a document.
+Admin->Configuration->Document Fields
+-go to the required document type ex-Material
+there is two types of define a field using a shared field(already existing field in system) or create a new field
+-if you are creating a new field you need to choose field type(number, picklist), field label, display section, maximum length.
+go to document field choose field and Tick any picklist value which you want to see by default in that field If the field type picklist like INN field by default value NO INN for Material Type
+
+Document Type-It defines what kind of document you are creating or uploading this we can create a document type and subtype through add child option here we define document number format, lifecycle which is available under this Type and subtype, and for which country user group this type and subtype available.
 -------------------------------------------------------------------------------------------------------------------------------
 
 28-a vault loader job fails for some records what would you do?
